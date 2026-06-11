@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="es" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Mis Pendientes</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para Modo Oscuro y Colores -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4f46e5",
+              secondary: "#ec4899",
+              darkBg: "#0f172a",
+              darkPanel: "#1e293b",
+            },
+          },
+        },
+        safelist: [
+          // Blue
+          'bg-blue-100', 'text-blue-700', 'dark:bg-blue-900/30', 'dark:text-blue-400', 'border-blue-200', 'dark:border-blue-800',
+          // Green
+          'bg-green-100', 'text-green-700', 'dark:bg-green-900/30', 'dark:text-green-400', 'border-green-200', 'dark:border-green-800',
+          // Purple
+          'bg-purple-100', 'text-purple-700', 'dark:bg-purple-900/30', 'dark:text-purple-400', 'border-purple-200', 'dark:border-purple-800',
+          // Red
+          'bg-red-100', 'text-red-700', 'dark:bg-red-900/30', 'dark:text-red-400', 'border-red-200', 'dark:border-red-800',
+          // Orange
+          'bg-orange-100', 'text-orange-700', 'dark:bg-orange-900/30', 'dark:text-orange-400', 'border-orange-200', 'dark:border-orange-800',
+          // Pink
+          'bg-pink-100', 'text-pink-700', 'dark:bg-pink-900/30', 'dark:text-pink-400', 'border-pink-200', 'dark:border-pink-800',
+          // Slate
+          'bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-400', 'border-slate-200', 'dark:border-slate-700',
+          // Priorities
+          'text-red-500', 'bg-red-50', 'dark:bg-red-500/10', 'border-red-200', 'dark:border-red-500/20',
+          'text-amber-500', 'bg-amber-50', 'dark:bg-amber-500/10', 'border-amber-200', 'dark:border-amber-500/20',
+          'text-blue-500', 'bg-blue-50', 'dark:bg-blue-500/10', 'border-blue-200', 'dark:border-blue-500/20',
+          // Base
+          'text-slate-500', 'bg-slate-50', 'border-slate-200'
+        ],
+      };
+    </script>
+
+    <!-- FontAwesome (CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #ec4899;
+        --accent: #8b5cf6;
+        --bg-light: #f8fafc;
+        --bg-dark: #0f172a;
+        --panel-light: #ffffff;
+        --panel-dark: #1e293b;
+        --text-light: #1e293b;
+        --text-dark: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+        --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+        --radius-sm: 0.5rem;
+        --radius-md: 0.75rem;
+        --radius-lg: 1rem;
+        --radius-xl: 1.25rem;
+        --radius-2xl: 1.5rem;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* Custom scrollbar */
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Glass card */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+      .dark .glass-card {
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(51, 65, 85, 0.8);
+      }
+
+      /* Premium card */
+      .premium-card {
+        background: var(--panel-light);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .premium-card:hover {
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(99, 102, 241, 0.2);
+      }
+      .dark .premium-card {
+        background: var(--panel-dark);
+        border: 1px solid rgba(51, 65, 85, 0.6);
+      }
+      .dark .premium-card:hover {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border-color: rgba(99, 102, 241, 0.3);
+      }
+
+      /* Progressive ring */
+      .progress-ring__circle {
+        transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        filter: drop-shadow(0 0 4px rgba(99, 102, 241, 0.3));
+      }
+
+      @keyframes popBounce {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.12); }
+        70% { transform: scale(0.95); }
+        100% { transform: scale(1); }
+      }
+      .celebrate {
+        animation: popBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .stagger-1 { animation-delay: 0.05s; }
+      .stagger-2 { animation-delay: 0.1s; }
+      .stagger-3 { animation-delay: 0.15s; }
+      .stagger-4 { animation-delay: 0.2s; }
+      .stagger-5 { animation-delay: 0.25s; }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes slideUp {
+        from { transform: translateY(100%); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      @keyframes slideDown {
+        from { transform: translateY(-10px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+        50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+      }
+
+      /* Custom checkbox */
+      .custom-checkbox {
+        appearance: none;
+        width: 1.375rem;
+        height: 1.375rem;
+        border: 2px solid #cbd5e1;
+        border-radius: 50%;
+        outline: none;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        flex-shrink: 0;
+      }
+      .dark .custom-checkbox { border-color: #475569; }
+      .custom-checkbox:hover { border-color: #6366f1; transform: scale(1.08); }
+      .custom-checkbox:checked {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-color: transparent;
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+      }
+      .custom-checkbox:checked::after {
+        content: "\f00c";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: white;
+        font-size: 0.7rem;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      /* Calendar */
+      .calendar-day.active {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        box-shadow: 0 2px 12px rgba(99, 102, 241, 0.35);
+      }
+      .calendar-day.has-tasks::after {
+        content: "";
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+      }
+      .calendar-day.active::after {
+        background: white;
+      }
+
+      /* Gradient text */
+      .gradient-text {
+        background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Shimmer loading */
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .shimmer {
+        background: linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.08) 50%, transparent 100%);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+      }
+
+      /* Task item hover */
+      .task-item {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .task-item:hover {
+        transform: translateY(-1px);
+      }
+      .task-item:active {
+        transform: scale(0.995);
+      }
+
+      /* Glow effect for FAB */
+      .fab-glow {
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+
+      /* Mobile nav glass effect */
+      .mobile-nav-glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .dark .mobile-nav-glass {
+        background: rgba(30, 41, 59, 0.85);
+      }
+
+      /* Filter pills */
+      .filter-pill {
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .filter-pill:hover:not(.active) {
+        background: rgba(99, 102, 241, 0.08);
+        border-color: rgba(99, 102, 241, 0.3);
+      }
+
+      /* Modal backdrop */
+      .modal-backdrop {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      /* Priority badge */
+      .priority-badge {
+        position: relative;
+        overflow: hidden;
+      }
+      .priority-badge::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+        border-radius: inherit;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 h-screen overflow-hidden flex flex-col md:flex-row transition-colors duration-300"
+  >
+    <!-- MENÚ LATERAL (DESKTOP) -->
+    <aside
+      class="hidden md:flex flex-col w-64 bg-white/80 dark:bg-darkPanel/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-700/50 h-full p-5 transition-colors duration-300"
+    >
+      <div class="flex items-center gap-3 mb-8 px-2 pb-4 border-b border-slate-100 dark:border-slate-700/40">
+        <div
+          class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 via-primary to-secondary flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary/20"
+        >
+          <i class="fa-solid fa-check-double"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold gradient-text tracking-tight">
+            Tareas Pro
+          </h1>
+          <p class="text-[10px] text-slate-400 dark:text-slate-500 font-medium tracking-wide">Gestión inteligente</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 space-y-1.5">
+        <button
+          onclick="navigate('today')"
+          id="nav-today"
+          class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left text-slate-500 dark:text-slate-400 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-transparent dark:hover:from-indigo-900/20 dark:hover:to-transparent hover:text-primary dark:hover:text-primary transition-all duration-200 font-medium"
+        >
+          <div class="w-5 h-5 flex items-center justify-center"><i class="fa-solid fa-sun text-sm"></i></div>
+          <span>Hoy</span>
+        </button>
+        <button
+          onclick="navigate('tasks')"
+          id="nav-tasks"
+          class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left text-slate-500 dark:text-slate-400 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-transparent dark:hover:from-indigo-900/20 dark:hover:to-transparent hover:text-primary dark:hover:text-primary transition-all duration-200 font-medium"
+        >
+          <div class="w-5 h-5 flex items-center justify-center"><i class="fa-solid fa-list-check text-sm"></i></div>
+          <span>Mis Tareas</span>
+        </button>
+        <button
+          onclick="navigate('calendar')"
+          id="nav-calendar"
+          class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left text-slate-500 dark:text-slate-400 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-transparent dark:hover:from-indigo-900/20 dark:hover:to-transparent hover:text-primary dark:hover:text-primary transition-all duration-200 font-medium"
+        >
+          <div class="w-5 h-5 flex items-center justify-center"><i class="fa-solid fa-calendar-alt text-sm"></i></div>
+          <span>Calendario</span>
+        </button>
+        <div class="border-t border-slate-100 dark:border-slate-700/50 my-3"></div>
+        <button
+          onclick="navigate('settings')"
+          id="nav-settings"
+          class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left text-slate-500 dark:text-slate-400 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-transparent dark:hover:from-indigo-900/20 dark:hover:to-transparent hover:text-primary dark:hover:text-primary transition-all duration-200 font-medium"
+        >
+          <div class="w-5 h-5 flex items-center justify-center"><i class="fa-solid fa-sliders text-sm"></i></div>
+          <span>Configuración</span>
+        </button>
+      </nav>
+
+      <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700/50">
+        <button
+          id="theme-toggle-desktop"
+          class="w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left text-slate-500 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-all duration-200 font-medium"
+        >
+          <div class="w-5 h-5 flex items-center justify-center">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </div>
+          <span class="dark:hidden">Modo Oscuro</span>
+          <span class="hidden dark:block">Modo Claro</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main
+      class="flex-1 h-full overflow-y-auto no-scrollbar custom-scrollbar relative pb-20 md:pb-0 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.03),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(236,72,153,0.03),transparent_50%)]"
+    >
+      <!-- CABECERA -->
+      <header
+        class="sticky top-0 z-10 bg-slate-50/70 dark:bg-darkBg/70 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/30 px-6 py-4 flex items-center justify-between"
+      >
+        <h2
+          id="page-title"
+          class="text-2xl font-bold text-slate-800 dark:text-white tracking-tight"
+        >
+          Buenos días
+        </h2>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex relative group">
+            <i
+              class="fa-solid fa-search absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors text-sm"
+            ></i>
+            <input
+              type="text"
+              id="search-input-desktop"
+              placeholder="Buscar tareas..."
+              class="pl-9 pr-4 py-2.5 rounded-2xl bg-white dark:bg-darkPanel/80 border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary w-64 text-sm transition-all duration-200 placeholder:text-slate-400"
+            />
+          </div>
+
+          <button
+            class="md:hidden w-9 h-9 rounded-xl bg-white dark:bg-darkPanel/80 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-sm border border-slate-200 dark:border-slate-700/60 hover:text-primary transition-colors"
+            onclick="toggleMobileSearch()"
+          >
+            <i class="fa-solid fa-search text-sm"></i>
+          </button>
+
+          <!-- Botón Configuración -->
+          <button
+            onclick="navigate('settings')"
+            id="nav-settings-header"
+            class="w-9 h-9 rounded-xl bg-white dark:bg-darkPanel/80 text-slate-500 dark:text-slate-400 flex items-center justify-center shadow-sm border border-slate-200 dark:border-slate-700/60 hover:text-primary hover:border-primary/30 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200"
+          >
+            <i class="fa-solid fa-sliders text-sm"></i>
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="mobile-search-container"
+        class="hidden px-6 pb-4 bg-slate-50 dark:bg-darkBg transition-all animate-fadeIn"
+      >
+        <div class="relative group">
+          <i
+            class="fa-solid fa-search absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors text-sm"
+          ></i>
+          <input
+            type="text"
+            id="search-input-mobile"
+            placeholder="Buscar tareas..."
+            class="w-full pl-9 pr-4 py-3 rounded-2xl bg-white dark:bg-darkPanel/80 border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-sm shadow-sm transition-all duration-200 placeholder:text-slate-400"
+          />
+        </div>
+      </div>
+
+      <!-- CONTENEDOR DE VISTAS -->
+      <div class="px-6 py-4 max-w-5xl mx-auto">
+        <!-- VISTA: HOY -->
+        <div id="view-today" class="view-section hidden fade-in">
+          <div
+            class="premium-card rounded-2xl p-6 md:p-7 flex flex-col md:flex-row items-center justify-between gap-6 mb-8 relative overflow-hidden"
+          >
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/[0.03] to-secondary/[0.03] dark:from-primary/[0.05] dark:to-secondary/[0.05] pointer-events-none"></div>
+            <div class="flex-1 relative">
+              <h3 class="text-lg font-semibold text-slate-800 dark:text-white mb-1">Progreso de Hoy</h3>
+              <p
+                class="text-slate-500 dark:text-slate-400 text-sm mb-4 leading-relaxed"
+                id="progress-text"
+              >
+                Tienes 0 tareas para hoy. ¡Empieza añadiendo una!
+              </p>
+
+              <div
+                class="w-full bg-slate-100 dark:bg-slate-700/60 rounded-full h-2 overflow-hidden"
+              >
+                <div
+                  id="progress-bar-linear"
+                  class="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-700 ease-out"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <div id="progress-widget" class="relative w-28 h-28 md:w-32 md:h-32 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full" viewBox="0 0 100 100">
+                <circle
+                  class="text-slate-100 dark:text-slate-700/60 stroke-current"
+                  stroke-width="7"
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="transparent"
+                ></circle>
+                <circle
+                  id="progress-ring"
+                  class="text-primary stroke-current progress-ring__circle"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="transparent"
+                  stroke-dasharray="251.2"
+                  stroke-dashoffset="251.2"
+                ></circle>
+              </svg>
+              <div
+                class="absolute inset-0 flex items-center justify-center flex-col"
+              >
+                <span
+                  id="progress-percentage"
+                  class="text-2xl md:text-3xl font-bold text-slate-800 dark:text-white tabular-nums"
+                  >0%</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-slate-800 dark:text-white">Tareas para Hoy</h3>
+            <span id="today-count" class="text-xs font-medium text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">0 tareas</span>
+          </div>
+
+          <div id="today-tasks-container" class="space-y-3">
+            <!-- Tareas de hoy se inyectan aquí -->
+          </div>
+        </div>
+
+        <!-- VISTA: TODAS LAS TAREAS -->
+        <div id="view-tasks" class="view-section hidden fade-in">
+          <div
+            class="flex gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-5"
+            id="task-filters-container"
+          >
+            <!-- Filtros dinámicos se inyectan aquí -->
+          </div>
+
+          <div id="all-tasks-container" class="space-y-3">
+            <!-- Tareas se inyectan aquí -->
+          </div>
+        </div>
+
+        <!-- VISTA: CALENDARIO -->
+        <div id="view-calendar" class="view-section hidden fade-in">
+          <div
+            class="premium-card rounded-2xl p-6 md:p-7 mb-8"
+          >
+            <div class="flex items-center justify-between mb-6">
+              <button
+                id="prev-month"
+                class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center justify-center transition-all duration-200 text-slate-500 dark:text-slate-400 hover:text-primary"
+              >
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+              </button>
+              <h3
+                id="current-month-year"
+                class="text-lg font-bold text-slate-800 dark:text-white capitalize tracking-tight"
+              >
+                Mes Año
+              </h3>
+              <button
+                id="next-month"
+                class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center justify-center transition-all duration-200 text-slate-500 dark:text-slate-400 hover:text-primary"
+              >
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center mb-3">
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Dom</div>
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Lun</div>
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Mar</div>
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Mié</div>
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Jue</div>
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Vie</div>
+              <div class="text-xs font-semibold text-slate-400/80 uppercase tracking-wider">Sáb</div>
+            </div>
+
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
+              <!-- Días del calendario se inyectan aquí -->
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-slate-800 dark:text-white" id="calendar-selected-date-title">
+              Tareas del día
+            </h3>
+            <span id="calendar-tasks-count" class="text-xs font-medium text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">0</span>
+          </div>
+
+          <div id="calendar-tasks-container" class="space-y-3">
+            <!-- Tareas del día seleccionado se inyectan aquí -->
+          </div>
+        </div>
+
+        <!-- VISTA: CONFIGURACIÓN -->
+        <div id="view-settings" class="view-section hidden fade-in">
+          <!-- Sección Base de Datos -->
+          <div class="premium-card rounded-2xl p-6 md:p-7 mb-8">
+            <div class="flex items-center gap-3 mb-1">
+              <div class="w-9 h-9 rounded-xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+                <i class="fa-solid fa-database text-primary text-sm"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Datos de la Aplicación</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Exporta o importa tu información</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+              <button
+                onclick="exportData()"
+                class="flex-1 bg-gradient-to-r from-primary to-violet-500 hover:from-violet-500 hover:to-primary text-white font-medium py-3 px-5 rounded-xl shadow-md shadow-primary/20 transition-all duration-200 flex items-center justify-center gap-2.5 text-sm hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98]"
+              >
+                <i class="fa-solid fa-download"></i> Exportar Datos
+              </button>
+
+              <input
+                type="file"
+                id="import-file"
+                accept=".json"
+                class="hidden"
+                onchange="importData(event)"
+              />
+              <button
+                onclick="document.getElementById('import-file').click()"
+                class="flex-1 premium-card rounded-xl py-3 px-5 flex items-center justify-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-primary/40 dark:hover:border-primary/40 transition-all duration-200 active:scale-[0.98]"
+              >
+                <i class="fa-solid fa-upload"></i> Importar Datos
+              </button>
+            </div>
+          </div>
+
+          <!-- Sección Categorías -->
+          <div class="premium-card rounded-2xl p-6 md:p-7 mb-8">
+            <div class="flex items-center gap-3 mb-1">
+              <div class="w-9 h-9 rounded-xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+                <i class="fa-solid fa-tags text-primary text-sm"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Categorías de Tareas</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Administra los tipos de tarea</p>
+              </div>
+            </div>
+
+            <!-- Formulario nueva categoría -->
+            <div class="flex gap-2 mt-6 mb-6">
+              <div class="relative flex-1">
+                <input
+                  type="text"
+                  id="new-category-name"
+                  placeholder="Nueva categoría..."
+                  class="w-full bg-slate-50 dark:bg-slate-800/40 rounded-xl px-4 py-3 text-sm border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-slate-700 dark:text-slate-300 transition-all duration-200 placeholder:text-slate-400"
+                />
+              </div>
+              <select
+                id="new-category-color"
+                class="bg-slate-50 dark:bg-slate-800/40 rounded-xl px-4 py-3 text-sm border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-slate-700 dark:text-slate-300 appearance-none w-32 cursor-pointer transition-all duration-200"
+              >
+                <option value="blue">Azul</option>
+                <option value="green">Verde</option>
+                <option value="purple">Morado</option>
+                <option value="red">Rojo</option>
+                <option value="orange">Naranja</option>
+                <option value="pink">Rosa</option>
+                <option value="slate">Gris</option>
+              </select>
+              <button
+                onclick="addCategory()"
+                class="bg-gradient-to-br from-primary to-violet-500 hover:from-violet-500 hover:to-primary text-white w-12 rounded-xl flex items-center justify-center transition-all duration-200 shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 active:scale-95"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <!-- Lista de categorías -->
+            <div id="settings-categories-list" class="space-y-2">
+              <!-- Categorías inyectadas por JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR (MOBILE) -->
+    <nav
+      class="md:hidden fixed bottom-0 left-0 right-0 mobile-nav-glass border-t border-slate-200/70 dark:border-slate-700/40 px-5 pb-safe flex justify-between items-center z-40 pb-5 pt-2"
+    >
+      <button
+        onclick="navigate('today')"
+        class="mobile-nav-btn flex flex-col items-center gap-0.5 text-primary w-16 transition-all duration-200"
+      >
+        <i class="fa-solid fa-sun text-lg mb-0.5"></i>
+        <span class="text-[10px] font-semibold">Hoy</span>
+      </button>
+      <button
+        onclick="navigate('tasks')"
+        class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-400 w-16 transition-all duration-200"
+      >
+        <i class="fa-solid fa-list-check text-lg mb-0.5"></i>
+        <span class="text-[10px] font-semibold">Tareas</span>
+      </button>
+
+      <div class="w-[72px]"></div>
+
+      <button
+        onclick="navigate('calendar')"
+        class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-400 w-16 transition-all duration-200"
+      >
+        <i class="fa-solid fa-calendar-alt text-lg mb-0.5"></i>
+        <span class="text-[10px] font-semibold">Calendario</span>
+      </button>
+      <button
+        id="theme-toggle-mobile"
+        class="mobile-nav-btn flex flex-col items-center gap-0.5 text-slate-400 w-16 transition-all duration-200"
+      >
+        <i class="fa-solid fa-moon text-lg mb-0.5 dark:hidden"></i>
+        <i class="fa-solid fa-sun text-lg mb-0.5 hidden dark:block"></i>
+        <span class="text-[10px] font-semibold">Tema</span>
+      </button>
+    </nav>
+
+    <!-- BOTÓN FLOTANTE (FAB) PARA AÑADIR -->
+    <button
+      onclick="openTaskModal()"
+      class="fixed md:absolute z-50 bottom-[4.5rem] md:bottom-8 left-1/2 md:left-auto md:right-8 transform -translate-x-1/2 md:translate-x-0 w-14 h-14 bg-gradient-to-br from-primary to-violet-500 text-white rounded-2xl fab-glow flex items-center justify-center text-xl hover:scale-110 hover:rotate-90 active:scale-95 transition-all duration-300"
+    >
+      <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- MODAL AÑADIR/EDITAR TAREA -->
+    <div
+      id="task-modal"
+      class="fixed inset-0 modal-backdrop z-50 hidden flex-col items-center justify-end md:justify-center transition-opacity duration-300 opacity-0"
+    >
+      <div
+        class="bg-white dark:bg-darkPanel w-full md:w-[520px] max-h-[92vh] md:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col transform translate-y-full md:translate-y-0 transition-transform duration-400 ease-out overflow-hidden"
+        id="task-modal-content"
+      >
+        <div
+          class="px-6 py-4 border-b border-slate-100 dark:border-slate-700/50 flex justify-between items-center sticky top-0 bg-white dark:bg-darkPanel z-10"
+        >
+          <h3 class="text-xl font-bold text-slate-800 dark:text-white" id="modal-title">Nueva Tarea</h3>
+          <button
+            onclick="closeTaskModal()"
+            class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-200"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto no-scrollbar custom-scrollbar">
+          <form id="task-form" class="space-y-5">
+            <input type="hidden" id="task-id" />
+
+            <div class="relative">
+              <input
+                type="text"
+                id="task-title"
+                placeholder="¿Qué necesitas hacer?"
+                required
+                class="w-full text-xl font-semibold bg-transparent border-b-2 border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-0 focus:border-primary pb-2 placeholder:text-slate-300 dark:placeholder:text-slate-600 text-slate-800 dark:text-white transition-colors duration-200"
+              />
+            </div>
+
+            <div>
+              <textarea
+                id="task-desc"
+                placeholder="Descripción o notas adicionales..."
+                rows="2"
+                class="w-full text-sm bg-slate-50 dark:bg-slate-800/30 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary placeholder:text-slate-400 resize-none text-slate-700 dark:text-slate-300 transition-all duration-200"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label
+                  class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2"
+                  >Fecha</label
+                >
+                <input
+                  type="date"
+                  id="task-date"
+                  class="w-full bg-slate-50 dark:bg-slate-800/30 text-slate-700 dark:text-slate-300 rounded-xl px-3.5 py-2.5 text-sm border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2"
+                  >Prioridad</label
+                >
+                <select
+                  id="task-priority"
+                  class="w-full bg-slate-50 dark:bg-slate-800/30 text-slate-700 dark:text-slate-300 rounded-xl px-3.5 py-2.5 text-sm border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary appearance-none transition-all duration-200"
+                >
+                  <option value="baja">Baja</option>
+                  <option value="media">Media</option>
+                  <option value="alta">Alta</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2"
+                >Categoría</label
+              >
+              <div class="flex gap-2 flex-wrap" id="modal-category-container">
+                <!-- Radios dinámicos de categorías se inyectan aquí -->
+              </div>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2"
+                >Subtareas</label
+              >
+              <div id="subtasks-list" class="space-y-2 mb-2"></div>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="new-subtask-input"
+                  placeholder="Añadir subtarea..."
+                  class="flex-1 bg-slate-50 dark:bg-slate-800/30 rounded-xl px-3.5 py-2.5 text-sm border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-slate-700 dark:text-slate-300 placeholder:text-slate-400 transition-all duration-200"
+                />
+                <button
+                  type="button"
+                  onclick="addSubtaskFromInput()"
+                  class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-violet-500 text-white flex items-center justify-center shadow-md hover:shadow-lg hover:shadow-primary/25 transition-all duration-200 active:scale-95"
+                >
+                  <i class="fa-solid fa-plus text-sm"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div
+          class="px-6 py-4 border-t border-slate-100 dark:border-slate-700/50 bg-slate-50 dark:bg-darkPanel/80 sticky bottom-0 z-10"
+        >
+          <button
+            onclick="saveTask()"
+            class="w-full bg-gradient-to-r from-primary to-violet-500 hover:from-violet-500 hover:to-primary text-white font-semibold py-3.5 rounded-xl shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/30 transition-all duration-200 active:scale-[0.98]"
+          >
+            <i class="fa-solid fa-check mr-2"></i> Guardar Tarea
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIC -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("sw.js")
+            .catch((err) => console.log("Fallo SW", err));
+        });
+      }
+
+      /* -----------------------
+           ESTADO Y COLORES MAP
+           ----------------------- */
+      const colorClassMap = {
+        blue: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border-blue-200 dark:border-blue-800",
+        green:
+          "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-green-200 dark:border-green-800",
+        purple:
+          "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400 border-purple-200 dark:border-purple-800",
+        red: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border-red-200 dark:border-red-800",
+        orange:
+          "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 border-orange-200 dark:border-orange-800",
+        pink: "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400 border-pink-200 dark:border-pink-800",
+        slate:
+          "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700",
+      };
+
+      const defaultCategories = [
+        { id: "trabajo", name: "Trabajo", color: "blue" },
+        { id: "personal", name: "Personal", color: "green" },
+        { id: "estudio", name: "Estudio", color: "purple" },
+      ];
+
+      let tasks = JSON.parse(localStorage.getItem("tareas-pwa")) || [];
+      let categories =
+        JSON.parse(localStorage.getItem("categorias-pwa")) || defaultCategories;
+
+      let currentView = "today";
+      let currentFilter = "all"; // Puede ser 'all', 'pending', 'completed' o el ID de una categoría
+      let currentCalendarDate = new Date();
+      let selectedCalendarDate = new Date();
+      let tempSubtasks = [];
+
+      /* -----------------------
+           INICIALIZACIÓN
+           ----------------------- */
+      document.addEventListener("DOMContentLoaded", () => {
+        initTheme();
+        setupEventListeners();
+        renderCategoryFilters();
+        renderSettingsCategories();
+        navigate("today");
+      });
+
+      /* -----------------------
+           TEMA CLARO/OSCURO
+           ----------------------- */
+      function initTheme() {
+        const isDark =
+          localStorage.getItem("theme") === "dark" ||
+          (!("theme" in localStorage) &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (isDark) document.documentElement.classList.add("dark");
+        else document.documentElement.classList.remove("dark");
+      }
+
+      function toggleTheme() {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem(
+          "theme",
+          document.documentElement.classList.contains("dark")
+            ? "dark"
+            : "light",
+        );
+        if (currentView === "calendar") renderCalendar();
+      }
+
+      /* -----------------------
+           NAVEGACIÓN
+           ----------------------- */
+      function navigate(view) {
+        // Resetear fecha si salimos o entramos a otra vista que no requiera el estado actual del calendario
+        if (view !== "calendar") {
+          selectedCalendarDate = new Date();
+        }
+
+        currentView = view;
+
+        document.querySelectorAll(".view-section").forEach((el) => {
+          el.classList.add("hidden");
+          el.classList.remove("fade-in");
+        });
+
+        const viewEl = document.getElementById(`view-${view}`);
+        viewEl.classList.remove("hidden");
+        void viewEl.offsetWidth; // Reflow
+        viewEl.classList.add("fade-in");
+
+        // Nav Desktop
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.remove(
+            "text-primary",
+            "bg-gradient-to-r",
+            "from-indigo-50",
+            "to-transparent",
+            "dark:from-indigo-900/20",
+            "dark:to-transparent",
+            "dark:text-primary",
+          );
+          btn.classList.add("text-slate-500", "dark:text-slate-400");
+        });
+        const activeDesktopBtn = document.getElementById(`nav-${view}`);
+        if (activeDesktopBtn) {
+          activeDesktopBtn.classList.add(
+            "text-primary",
+            "bg-gradient-to-r",
+            "from-indigo-50",
+            "to-transparent",
+            "dark:from-indigo-900/20",
+            "dark:to-transparent",
+            "dark:text-primary",
+          );
+          activeDesktopBtn.classList.remove(
+            "text-slate-500",
+            "dark:text-slate-400",
+          );
+        }
+
+        // Nav Header Engranaje
+        const settingsHeaderBtn = document.getElementById(
+          "nav-settings-header",
+        );
+        if (settingsHeaderBtn) {
+          if (view === "settings") {
+            settingsHeaderBtn.classList.add(
+              "text-primary",
+              "bg-indigo-50",
+              "dark:bg-indigo-900/20",
+              "border-primary/30",
+            );
+            settingsHeaderBtn.classList.remove(
+              "text-slate-500",
+              "dark:text-slate-400",
+            );
+          } else {
+            settingsHeaderBtn.classList.add(
+              "text-slate-500",
+              "dark:text-slate-400",
+            );
+            settingsHeaderBtn.classList.remove(
+              "text-primary",
+              "bg-indigo-50",
+              "dark:bg-indigo-900/20",
+              "border-primary/30",
+            );
+          }
+        }
+
+        // Nav Mobile
+        document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
+          if (btn.id !== "theme-toggle-mobile") {
+            btn.classList.remove("text-primary");
+            btn.classList.add("text-slate-400");
+          }
+        });
+
+        const mobileBtns = document.querySelectorAll(".mobile-nav-btn");
+        if (view === "today") mobileBtns[0].classList.add("text-primary");
+        if (view === "tasks") mobileBtns[1].classList.add("text-primary");
+        if (view === "calendar") mobileBtns[2].classList.add("text-primary");
+
+        const titles = {
+          today: "Hoy",
+          tasks: "Mis Tareas",
+          calendar: "Calendario",
+          settings: "Configuración",
+        };
+        document.getElementById("page-title").textContent =
+          titles[view] || "App";
+
+        renderAll();
+      }
+
+      /* -----------------------
+           HELPERS CATEGORÍAS
+           ----------------------- */
+      function getCategoryData(catId) {
+        return (
+          categories.find((c) => c.id === catId) || {
+            name: catId,
+            color: "slate",
+          }
+        );
+      }
+
+      /* -----------------------
+           RENDERIZADO GLOBAL
+           ----------------------- */
+      function renderAll() {
+        if (currentView === "today") {
+          renderTodayTasks();
+          updateProgress();
+        } else if (currentView === "tasks") {
+          renderAllTasks();
+        } else if (currentView === "calendar") {
+          renderCalendar();
+          renderCalendarTasks();
+        } else if (currentView === "settings") {
+          renderSettingsCategories();
+        }
+      }
+
+      function getTodayDateString() {
+        const today = new Date();
+        const offset = today.getTimezoneOffset() * 60000;
+        return new Date(today - offset).toISOString().split("T")[0];
+      }
+
+      /* -----------------------
+           ELEMENTO TAREA
+           ----------------------- */
+      function getPriorityColor(priority) {
+        switch (priority) {
+          case "alta":
+            return "text-red-500 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20";
+          case "media":
+            return "text-amber-500 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20";
+          case "baja":
+            return "text-blue-500 bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/20";
+          default:
+            return "text-slate-500 bg-slate-50 border-slate-200";
+        }
+      }
+
+      function createTaskElement(task) {
+        const div = document.createElement("div");
+        const isCompleted = task.completed;
+        div.className = `task-item bg-white dark:bg-darkPanel/90 rounded-2xl p-4 md:p-5 shadow-sm border border-slate-100 dark:border-slate-700/50 transition-all duration-200 ${isCompleted ? "opacity-55" : "hover:shadow-md hover:border-primary/20 dark:hover:border-primary/30 hover:bg-white dark:hover:bg-darkPanel"}`;
+
+        const totalSubtasks = task.subtasks ? task.subtasks.length : 0;
+        const completedSubtasks = task.subtasks
+          ? task.subtasks.filter((st) => st.completed).length
+          : 0;
+        const hasSubtasks = totalSubtasks > 0;
+
+        let subtasksHtml = "";
+        if (hasSubtasks && !isCompleted) {
+          subtasksHtml = `
+                    <div class="mt-3 pl-2 md:pl-10 space-y-1.5 border-l-2 border-slate-100 dark:border-slate-700/50 ml-1">
+                        ${task.subtasks
+                          .map(
+                            (st, idx) => `
+                            <div class="flex items-center gap-2.5 py-1.5 px-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors -ml-3">
+                                <input type="checkbox" class="custom-checkbox w-4 h-4" ${st.completed ? "checked" : ""} onchange="toggleSubtask('${task.id}', ${idx})">
+                                <span class="text-sm break-words ${st.completed ? "line-through text-slate-400" : "text-slate-600 dark:text-slate-300"}">${st.title}</span>
+                            </div>
+                        `,
+                          )
+                          .join("")}
+                    </div>
+                `;
+        }
+
+        const dateStr = task.date
+          ? new Date(task.date + "T12:00:00").toLocaleDateString("es-ES", {
+              day: "numeric",
+              month: "short",
+            })
+          : "Sin fecha";
+        const catData = getCategoryData(task.category);
+        const catColorClass =
+          colorClassMap[catData.color] || colorClassMap["slate"];
+
+        div.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                    <div class="pt-0.5">
+                        <input type="checkbox" class="custom-checkbox" ${isCompleted ? "checked" : ""} onchange="toggleTask('${task.id}')">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-base font-semibold text-slate-800 dark:text-white break-words ${isCompleted ? "line-through text-slate-400 dark:text-slate-500" : ""}">${task.title}</h4>
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                                <button onclick="editTask('${task.id}')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/60 hover:text-primary transition-all duration-200">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="deleteTask('${task.id}')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 transition-all duration-200">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        ${task.description && !isCompleted ? `<p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5 break-words leading-relaxed">${task.description}</p>` : ""}
+                        
+                        <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                            <span class="priority-badge px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide border ${getPriorityColor(task.priority)}">
+                                ${task.priority}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium flex items-center gap-1.5 border ${catColorClass}">
+                                <i class="fa-solid fa-tag text-[9px]"></i> ${catData.name}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-regular fa-calendar text-[10px]"></i> ${dateStr}
+                            </span>
+                            ${
+                              hasSubtasks
+                                ? `
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50/80 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-[10px]"></i> ${completedSubtasks}/${totalSubtasks}
+                            </span>
+                            `
+                                : ""
+                            }
+                        </div>
+                        ${subtasksHtml}
+                    </div>
+                </div>
+            `;
+        return div;
+      }
+
+      function renderTodayTasks() {
+        const container = document.getElementById("today-tasks-container");
+        const todayStr = getTodayDateString();
+        const todayTasks = tasks.filter((t) => t.date === todayStr);
+        todayTasks.sort((a, b) =>
+          a.completed === b.completed ? 0 : a.completed ? 1 : -1,
+        );
+
+        const countEl = document.getElementById("today-count");
+        const pending = todayTasks.filter(t => !t.completed).length;
+        if (countEl) countEl.textContent = `${pending} pendientes`;
+
+        container.innerHTML = "";
+        if (todayTasks.length === 0) {
+          container.innerHTML = `<div class="flex flex-col items-center justify-center py-16 text-slate-300 dark:text-slate-600">
+            <i class="fa-solid fa-sparkles text-4xl mb-4 text-slate-200 dark:text-slate-700"></i>
+            <p class="text-slate-400 dark:text-slate-500 text-sm">No hay tareas para hoy</p>
+            <p class="text-slate-300 dark:text-slate-600 text-xs mt-1">¡Añade una con el botón +</p>
+          </div>`;
+          return;
+        }
+        todayTasks.forEach((task) =>
+          container.appendChild(createTaskElement(task)),
+        );
+      }
+
+      /* -----------------------
+           FILTROS EN "MIS TAREAS"
+           ----------------------- */
+      function renderCategoryFilters() {
+        const container = document.getElementById("task-filters-container");
+        container.innerHTML = `
+                <button class="filter-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-gradient-to-r from-primary to-violet-500 text-white shadow-sm shadow-primary/20 filter-pill" data-filter="all">Todas</button>
+                <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white dark:bg-darkPanel/80 border border-slate-200 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 filter-pill" data-filter="pending">Pendientes</button>
+                <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white dark:bg-darkPanel/80 border border-slate-200 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 filter-pill" data-filter="completed">Completadas</button>
+                <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1 my-auto"></div>
+            `;
+
+        categories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.className = `filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white dark:bg-darkPanel/80 border border-slate-200 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 filter-pill`;
+          btn.dataset.filter = cat.id;
+          btn.textContent = cat.name;
+          container.appendChild(btn);
+        });
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              b.classList.remove("active", "bg-gradient-to-r", "from-primary", "to-violet-500", "text-white", "shadow-sm", "shadow-primary/20");
+              b.classList.add(
+                "bg-white",
+                "dark:bg-darkPanel/80",
+                "text-slate-500",
+                "dark:text-slate-400",
+              );
+            });
+
+            const target = e.target;
+            target.classList.add("active", "bg-gradient-to-r", "from-primary", "to-violet-500", "text-white", "shadow-sm", "shadow-primary/20");
+            target.classList.remove(
+              "bg-white",
+              "dark:bg-darkPanel/80",
+              "text-slate-500",
+              "dark:text-slate-400",
+            );
+
+            currentFilter = target.dataset.filter;
+            renderAllTasks();
+          });
+        });
+      }
+
+      function renderAllTasks() {
+        const container = document.getElementById("all-tasks-container");
+        container.innerHTML = "";
+
+        let filteredTasks = [...tasks];
+        const searchTerm =
+          document.getElementById("search-input-desktop").value.toLowerCase() ||
+          document.getElementById("search-input-mobile").value.toLowerCase();
+
+        if (searchTerm) {
+          filteredTasks = filteredTasks.filter(
+            (t) =>
+              t.title.toLowerCase().includes(searchTerm) ||
+              (t.description &&
+                t.description.toLowerCase().includes(searchTerm)),
+          );
+        } else {
+          if (currentFilter === "pending")
+            filteredTasks = filteredTasks.filter((t) => !t.completed);
+          else if (currentFilter === "completed")
+            filteredTasks = filteredTasks.filter((t) => t.completed);
+          else if (currentFilter !== "all") {
+            // Filtrar por categoría
+            filteredTasks = filteredTasks.filter(
+              (t) => t.category === currentFilter,
+            );
+          }
+        }
+
+        filteredTasks.sort((a, b) => {
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+          if (!a.date) return 1;
+          if (!b.date) return -1;
+          return new Date(a.date) - new Date(b.date);
+        });
+
+        if (filteredTasks.length === 0) {
+          container.innerHTML = `<div class="flex flex-col items-center justify-center py-16 text-slate-300 dark:text-slate-600">
+            <i class="fa-solid fa-inbox text-4xl mb-4 text-slate-200 dark:text-slate-700"></i>
+            <p class="text-slate-400 dark:text-slate-500 text-sm">No se encontraron tareas</p>
+          </div>`;
+          return;
+        }
+
+        filteredTasks.forEach((task) =>
+          container.appendChild(createTaskElement(task)),
+        );
+      }
+
+      /* -----------------------
+           PROGRESO Y CALENDARIO
+           ----------------------- */
+      function updateProgress() {
+        const todayStr = getTodayDateString();
+        const todayTasks = tasks.filter((t) => t.date === todayStr);
+        const total = todayTasks.length;
+        const completed = todayTasks.filter((t) => t.completed).length;
+        const percentage =
+          total === 0 ? 0 : Math.round((completed / total) * 100);
+
+        const textEl = document.getElementById("progress-text");
+        if (total === 0)
+          textEl.textContent = "No tienes tareas programadas para hoy.";
+        else if (percentage === 100)
+          textEl.textContent =
+            "¡Excelente! Has completado todas las tareas de hoy.";
+        else
+          textEl.textContent = `Has completado ${completed} de ${total} tareas hoy.`;
+
+        const circle = document.getElementById("progress-ring");
+        const radius = circle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset =
+          circumference - (percentage / 100) * circumference;
+
+        if (percentage === 100 && window.lastPercentage !== 100) {
+          const widget = document.getElementById("progress-widget");
+          if (widget) {
+            widget.classList.remove("celebrate");
+            void widget.offsetWidth;
+            widget.classList.add("celebrate");
+          }
+        }
+        window.lastPercentage = percentage;
+
+        document.getElementById("progress-percentage").textContent =
+          `${percentage}%`;
+        document.getElementById("progress-bar-linear").style.width =
+          `${percentage}%`;
+      }
+
+      function renderCalendar() {
+        const year = currentCalendarDate.getFullYear();
+        const month = currentCalendarDate.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+
+        const monthNames = [
+          "Enero",
+          "Febrero",
+          "Marzo",
+          "Abril",
+          "Mayo",
+          "Junio",
+          "Julio",
+          "Agosto",
+          "Septiembre",
+          "Octubre",
+          "Noviembre",
+          "Diciembre",
+        ];
+        document.getElementById("current-month-year").textContent =
+          `${monthNames[month]} ${year}`;
+
+        const grid = document.getElementById("calendar-grid");
+        grid.innerHTML = "";
+
+        for (let i = 0; i < firstDay.getDay(); i++) {
+          grid.appendChild(document.createElement("div"));
+        }
+
+        const todayStr = getTodayDateString();
+        const selectedStr = selectedCalendarDate.toISOString().split("T")[0];
+
+        for (let i = 1; i <= lastDay.getDate(); i++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+          const hasTasks = tasks.some((t) => t.date === dateStr);
+
+          const btn = document.createElement("button");
+          btn.className = `calendar-day relative w-full aspect-square flex items-center justify-center rounded-xl text-sm font-medium transition-all ${hasTasks ? "has-tasks" : ""}`;
+
+          if (dateStr === selectedStr)
+            btn.classList.add("bg-primary", "text-white", "shadow-md");
+          else if (dateStr === todayStr)
+            btn.classList.add(
+              "bg-indigo-50",
+              "text-primary",
+              "dark:bg-indigo-900/30",
+              "dark:text-indigo-400",
+            );
+          else
+            btn.classList.add(
+              "text-slate-700",
+              "dark:text-slate-300",
+              "hover:bg-slate-100",
+              "dark:hover:bg-slate-700",
+            );
+
+          btn.textContent = i;
+          btn.onclick = () => {
+            selectedCalendarDate = new Date(year, month, i);
+            renderCalendar();
+            renderCalendarTasks();
+          };
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderCalendarTasks() {
+        const container = document.getElementById("calendar-tasks-container");
+        const dateStr = selectedCalendarDate.toISOString().split("T")[0];
+
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        const prettyDate = selectedCalendarDate.toLocaleDateString(
+          "es-ES",
+          options,
+        );
+        document.getElementById("calendar-selected-date-title").textContent =
+          prettyDate.charAt(0).toUpperCase() + prettyDate.slice(1);
+
+        const dayTasks = tasks.filter((t) => t.date === dateStr);
+        dayTasks.sort((a, b) =>
+          a.completed === b.completed ? 0 : a.completed ? 1 : -1,
+        );
+
+        const countEl = document.getElementById("calendar-tasks-count");
+        if (countEl) countEl.textContent = `${dayTasks.length} tareas`;
+
+        container.innerHTML = "";
+        if (dayTasks.length === 0) {
+          container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-slate-300 dark:text-slate-600">
+            <i class="fa-regular fa-calendar text-3xl mb-3 text-slate-200 dark:text-slate-700"></i>
+            <p class="text-slate-400 dark:text-slate-500 text-sm">No hay tareas para este día</p>
+          </div>`;
+          return;
+        }
+        dayTasks.forEach((task) =>
+          container.appendChild(createTaskElement(task)),
+        );
+      }
+
+      /* -----------------------
+           MODAL Y FORMULARIO
+           ----------------------- */
+      function openTaskModal(taskId = null) {
+        const modal = document.getElementById("task-modal");
+        const content = document.getElementById("task-modal-content");
+
+        document.getElementById("task-form").reset();
+        document.getElementById("task-id").value = "";
+
+        let defaultDate = getTodayDateString();
+        if (currentView === "calendar" && selectedCalendarDate) {
+          const offset = selectedCalendarDate.getTimezoneOffset() * 60000;
+          defaultDate = new Date(selectedCalendarDate - offset)
+            .toISOString()
+            .split("T")[0];
+        }
+        document.getElementById("task-date").value = defaultDate;
+
+        tempSubtasks = [];
+        renderSubtasksList();
+        renderModalCategories(); // Generar radios dinámicos
+
+        document.getElementById("modal-title").textContent = "Nueva Tarea";
+
+        if (taskId) {
+          const task = tasks.find((t) => t.id === taskId);
+          if (task) {
+            document.getElementById("modal-title").textContent = "Editar Tarea";
+            document.getElementById("task-id").value = task.id;
+            document.getElementById("task-title").value = task.title;
+            document.getElementById("task-desc").value = task.description || "";
+            document.getElementById("task-date").value = task.date || "";
+            document.getElementById("task-priority").value = task.priority;
+
+            const radios = document.getElementsByName("category");
+            for (let r of radios) {
+              if (r.value === task.category) r.checked = true;
+            }
+
+            if (task.subtasks) {
+              tempSubtasks = JSON.parse(JSON.stringify(task.subtasks));
+              renderSubtasksList();
+            }
+          }
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => {
+          modal.classList.remove("opacity-0");
+          content.classList.remove("translate-y-full");
+        }, 10);
+        document.getElementById("task-title").focus();
+      }
+
+      function renderModalCategories() {
+        const container = document.getElementById("modal-category-container");
+        container.innerHTML = "";
+
+        if (categories.length === 0) {
+          container.innerHTML =
+            '<span class="text-sm text-slate-400">No hay categorías. Ve a Configuración.</span>';
+          return;
+        }
+
+        categories.forEach((cat, index) => {
+          const catColorClass =
+            colorClassMap[cat.color] || colorClassMap["slate"];
+          const lbl = document.createElement("label");
+          lbl.className = "cursor-pointer filter-pill";
+          lbl.innerHTML = `
+                    <input type="radio" name="category" value="${cat.id}" class="peer hidden" ${index === 0 ? "checked" : ""}>
+                    <div class="px-4 py-2 rounded-xl text-xs font-semibold border-2 border-slate-200 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 bg-white dark:bg-darkPanel/50 peer-checked:border-primary peer-checked:text-primary peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/20 transition-all duration-200">
+                        ${cat.name}
+                    </div>
+                `;
+          container.appendChild(lbl);
+        });
+      }
+
+      function closeTaskModal() {
+        const modal = document.getElementById("task-modal");
+        const content = document.getElementById("task-modal-content");
+        modal.classList.add("opacity-0");
+        content.classList.add("translate-y-full");
+        setTimeout(() => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }, 300);
+      }
+
+      function editTask(id) {
+        openTaskModal(id);
+      }
+
+      function saveTask() {
+        const title = document.getElementById("task-title").value.trim();
+        if (!title) return alert("El título es obligatorio");
+
+        const id = document.getElementById("task-id").value;
+        const desc = document.getElementById("task-desc").value.trim();
+        const date = document.getElementById("task-date").value;
+        const priority = document.getElementById("task-priority").value;
+
+        let category = "";
+        const radios = document.getElementsByName("category");
+        for (let r of radios) {
+          if (r.checked) category = r.value;
+        }
+        if (!category && categories.length > 0) category = categories[0].id;
+
+        if (id) {
+          const index = tasks.findIndex((t) => t.id === id);
+          if (index !== -1) {
+            tasks[index] = {
+              ...tasks[index],
+              title,
+              description: desc,
+              date,
+              priority,
+              category,
+              subtasks: [...tempSubtasks],
+            };
+          }
+        } else {
+          tasks.push({
+            id: "task_" + Date.now(),
+            title,
+            description: desc,
+            date,
+            priority,
+            category,
+            completed: false,
+            subtasks: [...tempSubtasks],
+            createdAt: new Date().toISOString(),
+          });
+        }
+
+        saveToLocalStorage();
+        closeTaskModal();
+      }
+
+      function toggleTask(id) {
+        const task = tasks.find((t) => t.id === id);
+        if (task) {
+          task.completed = !task.completed;
+          saveToLocalStorage();
+        }
+      }
+      function toggleSubtask(taskId, subtaskIdx) {
+        const task = tasks.find((t) => t.id === taskId);
+        if (task && task.subtasks) {
+          task.subtasks[subtaskIdx].completed =
+            !task.subtasks[subtaskIdx].completed;
+          saveToLocalStorage();
+        }
+      }
+      function deleteTask(id) {
+        if (confirm("¿Estás seguro de eliminar esta tarea?")) {
+          tasks = tasks.filter((t) => t.id !== id);
+          saveToLocalStorage();
+        }
+      }
+      function addSubtaskFromInput() {
+        const input = document.getElementById("new-subtask-input");
+        const val = input.value.trim();
+        if (val) {
+          tempSubtasks.push({ title: val, completed: false });
+          input.value = "";
+          renderSubtasksList();
+        }
+      }
+      function removeTempSubtask(idx) {
+        tempSubtasks.splice(idx, 1);
+        renderSubtasksList();
+      }
+      function renderSubtasksList() {
+        const container = document.getElementById("subtasks-list");
+        container.innerHTML = "";
+        tempSubtasks.forEach((st, idx) => {
+          const div = document.createElement("div");
+          div.className =
+            "flex items-center justify-between bg-slate-50 dark:bg-slate-800/30 p-2.5 rounded-xl text-sm border border-slate-100 dark:border-slate-700/50 transition-all hover:border-slate-200 dark:hover:border-slate-600/50";
+          div.innerHTML = `<span class="text-slate-700 dark:text-slate-300 truncate pr-2 text-sm"><i class="fa-solid fa-grip-lines text-slate-300 dark:text-slate-600 mr-2 text-xs"></i>${st.title}</span><button type="button" onclick="removeTempSubtask(${idx})" class="text-slate-400 hover:text-red-500 w-7 h-7 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center justify-center transition-all"><i class="fa-solid fa-xmark text-xs"></i></button>`;
+          container.appendChild(div);
+        });
+      }
+
+      function saveToLocalStorage() {
+        localStorage.setItem("tareas-pwa", JSON.stringify(tasks));
+        localStorage.setItem("categorias-pwa", JSON.stringify(categories));
+        renderAll();
+      }
+
+      /* -----------------------
+           CONFIGURACIÓN Y DATOS
+           ----------------------- */
+      function exportData() {
+        const data = { tasks, categories };
+        const dataStr =
+          "data:text/json;charset=utf-8," +
+          encodeURIComponent(JSON.stringify(data, null, 2));
+        const downloadAnchorNode = document.createElement("a");
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", "tareas-backup.json");
+        document.body.appendChild(downloadAnchorNode);
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+      }
+
+      function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (data.tasks) tasks = data.tasks;
+            if (data.categories) categories = data.categories;
+            saveToLocalStorage();
+            renderCategoryFilters(); // Recargar filtros por si cambiaron las categorías
+            alert("Base de datos importada con éxito.");
+          } catch (error) {
+            alert(
+              "Error al leer el archivo. Asegúrate de que sea un archivo JSON válido exportado desde esta app.",
+            );
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = ""; // Reset
+      }
+
+      function renderSettingsCategories() {
+        const container = document.getElementById("settings-categories-list");
+        container.innerHTML = "";
+
+        categories.forEach((cat) => {
+          const div = document.createElement("div");
+          const catColorClass =
+            colorClassMap[cat.color] || colorClassMap["slate"];
+
+          div.className =
+            "flex items-center justify-between bg-slate-50 dark:bg-slate-800/30 p-3.5 rounded-xl border border-slate-100 dark:border-slate-700/50 transition-all duration-200 hover:border-slate-200 dark:hover:border-slate-600/50";
+          div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full ${catColorClass.split(" ")[0]} ring-2 ring-offset-1 ring-offset-white dark:ring-offset-darkBg"></div>
+                        <span class="font-medium text-slate-700 dark:text-slate-200 text-sm">${cat.name}</span>
+                    </div>
+                    <button onclick="deleteCategory('${cat.id}')" class="text-slate-400 hover:text-red-500 w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-slate-700/60 flex items-center justify-center transition-all duration-200">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                `;
+          container.appendChild(div);
+        });
+      }
+
+      function addCategory() {
+        const nameInput = document.getElementById("new-category-name");
+        const colorInput = document.getElementById("new-category-color");
+        const name = nameInput.value.trim();
+
+        if (!name) return alert("El nombre de la categoría es obligatorio.");
+
+        const newCat = {
+          id: "cat_" + Date.now(),
+          name: name,
+          color: colorInput.value,
+        };
+
+        categories.push(newCat);
+        saveToLocalStorage();
+        renderCategoryFilters();
+        renderSettingsCategories();
+        nameInput.value = "";
+      }
+
+      function deleteCategory(id) {
+        // Verificar si hay tareas usando esta categoría
+        const inUse = tasks.some((t) => t.category === id);
+        if (inUse) {
+          alert(
+            "No puedes eliminar una categoría que está siendo usada por tareas. Cambia la categoría de esas tareas primero o elimínalas.",
+          );
+          return;
+        }
+        if (confirm("¿Estás seguro de eliminar esta categoría?")) {
+          categories = categories.filter((c) => c.id !== id);
+          if (currentFilter === id) currentFilter = "all"; // Resetear filtro si era el seleccionado
+          saveToLocalStorage();
+          renderCategoryFilters();
+          renderSettingsCategories();
+        }
+      }
+
+      /* -----------------------
+           EVENT LISTENERS BÚSQUEDA
+           ----------------------- */
+      function setupEventListeners() {
+        document
+          .getElementById("search-input-desktop")
+          .addEventListener("input", () => {
+            if (currentView !== "tasks") navigate("tasks");
+            renderAllTasks();
+          });
+        document
+          .getElementById("search-input-mobile")
+          .addEventListener("input", () => {
+            if (currentView !== "tasks") navigate("tasks");
+            renderAllTasks();
+          });
+        document.getElementById("prev-month").addEventListener("click", () => {
+          currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+          renderCalendar();
+        });
+        document.getElementById("next-month").addEventListener("click", () => {
+          currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+          renderCalendar();
+        });
+        document
+          .getElementById("new-subtask-input")
+          .addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addSubtaskFromInput();
+            }
+          });
+
+        // Input Enter para nueva categoría
+        document
+          .getElementById("new-category-name")
+          .addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addCategory();
+            }
+          });
+
+        document
+          .getElementById("theme-toggle-desktop")
+          .addEventListener("click", toggleTheme);
+        document
+          .getElementById("theme-toggle-mobile")
+          .addEventListener("click", toggleTheme);
+      }
+
+      function toggleMobileSearch() {
+        const container = document.getElementById("mobile-search-container");
+        container.classList.toggle("hidden");
+        if (!container.classList.contains("hidden"))
+          document.getElementById("search-input-mobile").focus();
+      }
+    </script>
+  </body>
+</html>
